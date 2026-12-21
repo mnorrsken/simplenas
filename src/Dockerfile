@@ -3,9 +3,11 @@ FROM alpine
 RUN apk --no-cache --no-progress upgrade && \
     apk --no-cache --no-progress add bash samba shadow tini tzdata \
         ca-certificates curl nginx nginx-mod-http-dav-ext apache2-utils && \
-    # The nginx package's own user/group are unused (the workers run as
-    # smbuser:smb) and sit on uid 100/gid 101, which is what smbuser wants.
+    # The nginx and klogd users/groups that come with the packages are unused
+    # (the nginx workers run as smbuser:smb) and can sit on uid 100/gid 101,
+    # which is what smbuser wants.
     deluser nginx 2>/dev/null; delgroup nginx 2>/dev/null; \
+    deluser klogd 2>/dev/null; delgroup klogd 2>/dev/null; \
     addgroup -S -g 101 smb && \
     adduser -S -D -H -h /tmp -s /sbin/nologin -G smb -u 100 \
         -g 'Samba User' smbuser && \

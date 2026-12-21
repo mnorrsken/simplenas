@@ -1,5 +1,39 @@
 # Changelog
 
+## v0.1.4
+
+Rebuild on Alpine 3.25 for security fixes.
+
+### Changed
+- **Alpine 3.24 to 3.25** — the image is now built on Alpine 3.25.1. Its new
+  `klogd` user and group took uid 100 / gid 101 and stopped the build with
+  `addgroup: gid '101' in use`, so they are now removed. `smbuser:smb` stays
+  `100:101`.
+
+### Fixed
+- **apache2-utils CVE-2026-137827** (CRITICAL, race condition in httpd
+  mod_http2 that can lead to heap corruption and remote code execution) — fixed
+  by apache2-utils 2.4.72-r0. Also fixes HIGH CVE-2026-121991,
+  CVE-2026-130807, CVE-2026-138782 and CVE-2026-141404.
+- **Samba CVE-2026-6949, CVE-2026-58221, CVE-2026-58222, CVE-2026-110538,
+  CVE-2026-120972, CVE-2026-125628 and CVE-2026-126983** (HIGH, among them SMB
+  reauthentication changing the user of a session) — fixed by samba and ldb
+  4.23.14-r0.
+- **libxml2 CVE-2026-11979, CVE-2026-86138, CVE-2026-86139, CVE-2026-86140,
+  CVE-2026-86142 and CVE-2026-86143** (HIGH) — fixed by libxml2 2.13.9-r5.
+- **busybox CVE-2026-38754, CVE-2026-124747 and CVE-2026-140044** (HIGH) —
+  fixed by busybox 1.38.0-r13.
+- **OpenSSL CVE-2026-107494 and CVE-2026-124709** (HIGH) — fixed by libcrypto3
+  and libssl3 3.5.10-r0.
+- **talloc CVE-2026-151236, cups-libs CVE-2026-55453 and dbus-libs
+  CVE-2026-143951** (HIGH) — fixed by talloc 2.6.0-r0, cups-libs 2.4.21-r0 and
+  dbus-libs 1.16.6-r0.
+- **nginx CVE-2026-132779, CVE-2026-137663, CVE-2026-141128, CVE-2026-141132,
+  CVE-2026-141133, CVE-2026-141135 and CVE-2026-141138** (MEDIUM) — fixed by
+  nginx and nginx-mod-http-dav-ext 1.30.9-r0.
+- **Other security updates from the same rebuild** — the remaining MEDIUM and
+  LOW findings, including libexpat 2.11.0-r0.
+
 ## v0.1.3
 
 Rebuild on current Alpine for security fixes. No code changes.
